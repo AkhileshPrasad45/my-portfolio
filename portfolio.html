@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhilesh Prasad | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg: #030303;
+            --card-bg: #0d0d0d;
+            --accent: #3b82f6;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --accent: #2563eb;
+            --text-main: #0f172a;
+            --text-dim: #64748b;
+            --glass: rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+
+        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.5s ease; overflow-x: hidden; }
+
+        /* --- ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1100px; padding: 0.7rem 1.5rem;
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass); border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+        }
+        .logo { font-weight: 800; font-size: 1.2rem; color: var(--accent); cursor: pointer; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 0.8rem; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO --- */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 10%; position: relative; }
+        .hero h1 { font-size: clamp(2.5rem, 10vw, 5.5rem); line-height: 1; font-weight: 800; margin-bottom: 1rem; letter-spacing: -2px; }
+        .hero p { color: var(--text-dim); font-size: 1.2rem; max-width: 650px; margin-bottom: 2rem; }
+        .floating-blob { position: absolute; width: 400px; height: 400px; background: var(--accent); filter: blur(150px); opacity: 0.1; z-index: -1; animation: drift 15s infinite alternate; }
+
+        @keyframes drift { from { transform: translate(-20%, -20%); } to { transform: translate(20%, 20%); } }
+
+        /* --- SECTIONS --- */
+        .section { padding: 100px 10%; max-width: 1200px; margin: auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        
+        .card { 
+            background: var(--card-bg); padding: 2.5rem; border-radius: 30px; 
+            border: 1px solid var(--glass); position: relative; overflow: hidden;
+            transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-10px) scale(1.02); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .card h3 { font-size: 1.4rem; margin: 1.5rem 0 0.5rem 0; }
+        
+        .tag { display: inline-block; padding: 6px 14px; background: var(--glass); border-radius: 100px; font-size: 0.7rem; margin: 4px; border: 1px solid var(--glass); color: var(--accent); font-weight: 700; }
+
+        /* --- CONTACT BUTTONS --- */
+        .btn-group { display: flex; gap: 1rem; margin-top: 1rem; justify-content: center; }
+        .contact-pill { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 50px; background: var(--card-bg); border: 1px solid var(--glass); text-decoration: none; color: var(--text-main); font-size: 0.9rem; transition: 0.3s; }
+        .contact-pill:hover { border-color: var(--accent); background: var(--glass); }
+
+        /* --- GALLERY --- */
+        .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 2rem; }
+        .gallery-item { position: relative; height: 200px; border-radius: 20px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; filter: brightness(0.7); }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(1); }
+        .gallery-item span { position: absolute; bottom: 10px; left: 15px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: white; background: rgba(0,0,0,0.5); padding: 2px 8px; border-radius: 4px; }
+
+        @media (max-width: 768px) { .gallery { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 3rem; } .nav-links { display: none; } }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <div class="floating-blob"></div>
+
+    <header>
+        <div class="logo">AKHILESH.</div>
+        <nav class="nav-links">
+            <a href="#about">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+            <button id="theme-toggle" style="background:none; border:none; color:var(--text-main); cursor:pointer;"><i data-lucide="sun" id="theme-icon"></i></button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="reveal">
+            <p style="color: var(--accent); font-weight: 800; letter-spacing: 2px; margin-bottom: 10px;">COMPUTER SCIENCE ENGINEER</p>
+            <h1>Atkur Akhilesh Prasad</h1>
+            <p>Seeking a challenging role where I can leverage my expertise in Software Development and Data Analytics to support organizational growth.</p>
+            <div class="btn-group">
+                <a href="mailto:atkurakhilesh@gmail.com" class="contact-pill"><i data-lucide="mail" size="18"></i> Mail</a>
+                <a href="https://linkedin.com" target="_blank" class="contact-pill"><i data-lucide="linkedin" size="18"></i> LinkedIn</a>
+                <a href="https://github.com" target="_blank" class="contact-pill"><i data-lucide="github" size="18"></i> GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal" id="about">
+        <h2 style="font-size: 2.5rem; text-align: center;">Academic Excellence</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="tag">Oct 2022 - Jun 2026</span>
+                <h3>B.Tech CSE</h3>
+                <p>G. Pullaiah College of Engineering Technology</p>
+                <p style="margin-top: 10px; color: var(--accent); font-weight: 800;">GPA: 8.71 / 10.0 </p>
+            </div>
+            <div class="card">
+                <span class="tag">Jul 2020 - Apr 2022</span>
+                <h3>Intermediate (MPC)</h3>
+                <p>Narayana Junior College</p>
+                <p style="margin-top: 10px; color: var(--accent); font-weight: 800;">GPA: 9.4 / 10.0 </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal" id="skills">
+        <h2>Technical Arsenal</h2>
+        <div class="grid">
+            <div class="card">
+                <i data-lucide="code-2" color="#3b82f6"></i>
+                <h3>Programming</h3>
+                <div style="margin-top: 10px;">
+                    <span class="tag">Java</span><span class="tag">Python</span><span class="tag">C</span><span class="tag">MySQL</span> 
+                </div>
+            </div>
+            <div class="card">
+                <i data-lucide="layers" color="#3b82f6"></i>
+                <h3>Web & Tools</h3>
+                <div style="margin-top: 10px;">
+                    <span class="tag">React.js</span><span class="tag">HTML5/CSS3</span><span class="tag">Power BI</span><span class="tag">Informatica</span>                 </div>
+            </div>
+            <div class="card">
+                <i data-lucide="shield-check" color="#3b82f6"></i>
+                <h3>Certifications</h3>
+                <div style="margin-top: 10px;">
+                    <span class="tag">ServiceNow CSA/CAD</span><span class="tag">IBM Prompting</span><span class="tag">Linguaskill</span> 
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal" id="projects">
+        <h2>Core Projects</h2>
+        <div class="card" style="margin-top: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--accent);">Building ETL for Vendor Management System</h3>
+                    <p style="margin-top: 1rem; color: var(--text-dim);">Created an Extract, Transform, Load process to construct a centralized data repository Involved Data Cleansing, Mapping, and Flow</p>
+                    <div style="margin-top: 1.5rem;">
+                        <span class="tag">Informatica Power Center</span><span class="tag">MySQL</span> 
+                    </div>
+                </div>
+                <div class="card" style="padding: 1.5rem; background: var(--glass); min-width: 250px;">
+                    <p style="font-weight: 800; font-size: 0.8rem; letter-spacing: 1px;">KEY ACHIEVEMENTS</p>
+                    <ul style="margin-top: 10px; font-size: 0.85rem; color: var(--text-dim); list-style: none;">
+                        <li style="margin-bottom: 8px;">🏆 2nd Place: Innovative-2K23 </li>
+                        <li style="margin-bottom: 8px;">🤝 NSS Unit Co-Ordinator </li>
+                        <li>🎓 Certified Application Developer </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <h2>Beyond the Code</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=400" alt="Cricket"><span>Cricket</span></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=400" alt="Chess"><span>Chess</span></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=400" alt="Music"><span>Music</span></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400" alt="Cycling"><span>Cycling</span></div>
+        </div>
+        <p style="margin-top: 20px; text-align: center; color: var(--text-dim);">Interests: Teaching, NSS Volunteering, and Guest Tutoring</p>
+    </section>
+
+    <footer class="section reveal" id="contact" style="text-align: center; border-top: 1px solid var(--glass);">
+        <h2>Get In Touch</h2>
+        <p style="margin-bottom: 2rem;">Kurnool, Andhra Pradesh | +91 9014154435 </p>
+        <a href="mailto:atkurakhilesh@gmail.com" class="contact-pill" style="display: inline-flex; background: var(--accent); color: white; border: none;">Hire Akhilesh</a>
+        <p style="margin-top: 4rem; font-size: 0.7rem; color: var(--text-dim); letter-spacing: 2px;">POSITIVE ATTITUDE • GOOD COMMUNICATION • SPORTIVE </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Dark Mode Logic
+        const toggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        toggleBtn.addEventListener('click', () => {
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            themeIcon.setAttribute('data-lucide', isDark ? 'moon' : 'sun');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
